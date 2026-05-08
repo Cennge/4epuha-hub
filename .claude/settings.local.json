@@ -1,0 +1,20 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(python *)",
+      "PowerShell($env:PYTHONIOENCODING=\"utf-8\"; python .claude/skills/ui-ux-pro-max/scripts/search.py \"gaming studio hub glassmorphism dark neon\" --design-system -p \"4epuha\" -f markdown)",
+      "PowerShell(Get-ChildItem -Force | ForEach-Object { $_.Name })",
+      "PowerShell(npm install *)",
+      "PowerShell(npm run *)",
+      "PowerShell(Get-ChildItem D:\\\\Programming\\\\4epuhaHub\\\\public -Force | ForEach-Object { $_.Name })",
+      "PowerShell(Get-ChildItem D:\\\\Programming\\\\4epuhaHub\\\\public -Force | ForEach-Object { \"$\\($_.Name\\) - $\\([math]::Round\\($_.Length/1MB,2\\)\\)MB\" })",
+      "PowerShell(ffmpeg *)",
+      "PowerShell(Get-Item *)",
+      "PowerShell(Remove-Item *)",
+      "PowerShell(Get-ChildItem D:\\\\Programming\\\\4epuhaHub\\\\public -File | Where-Object { $_.Name -notmatch 'roll-of-ruin|favicon|logo' } | ForEach-Object { \"$\\($_.Name\\) - $\\([math]::Round\\($_.Length/1MB,2\\)\\)MB\" })",
+      "PowerShell(ffprobe -v error -select_streams v:0 -show_entries stream=width,height,duration -of csv=p=0 \"D:\\\\Programming\\\\4epuhaHub\\\\public\\\\swipe-survivor-gameplay.mp4\")",
+      "PowerShell(Move-Item *)",
+      "PowerShell(git *)"
+    ]
+  }
+}
