@@ -1,0 +1,23 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Navbar from '../components/Navbar.astro';
+import Hero from '../components/Hero.astro';
+import About from '../components/About.astro';
+import Games from '../components/Games.astro';
+import Contact from '../components/Contact.astro';
+---
+<Layout>
+  <Navbar />
+  <main>
+    <Hero />
+    <About />
+    <Games />
+    <Contact />
+  </main>
+</Layout>
+
+<script>
+  import { initAll, killAll } from '../scripts/animations';
+  document.addEventListener('astro:page-load', () => initAll());
+  document.addEventListener('astro:before-swap', () => killAll());
+</script>

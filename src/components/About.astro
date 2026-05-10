@@ -1,0 +1,52 @@
+---
+---
+<section id="about" class="about">
+  <div class="container about-inner">
+    <div class="about-copy" data-reveal>
+      <span class="section-eyebrow">О студии</span>
+      <h2 class="section-title">Маленькая команда. <span class="gradient-text">Большие миры.</span></h2>
+      <p class="section-sub">
+        Мы — небольшая команда дизайнеров, программистов и художников. Верим,
+        что игры должны ощущаться лично. Каждая механика рождается, ломается
+        и пересобирается вручную — пока не зазвучит как надо.
+      </p>
+    </div>
+    <div class="about-grid">
+      <div class="glass about-card" data-reveal>
+        <h3>Геймдизайн</h3>
+        <p>Каждая механика прототипируется и переделывается до тех пор, пока не станет идеальной.</p>
+      </div>
+      <div class="glass about-card" data-reveal>
+        <h3>Своя визуальная подача</h3>
+        <p>Стилизация, шейдеры и арт — всё своё, без шаблонов и стоковых ассетов.</p>
+      </div>
+      <div class="glass about-card" data-reveal>
+        <h3>Игрок прежде всего</h3>
+        <p>Делаем игры для людей, а не для метрик. Главное — чтобы было интересно играть.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .about-inner {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: start;
+  }
+  .about-grid { display: grid; gap: 1rem; }
+  .about-card {
+    padding: 1.5rem 1.75rem;
+    transition: transform 250ms ease, border-color 250ms ease;
+  }
+  .about-card:hover {
+    transform: translateY(-3px);
+    border-color: rgba(124, 58, 237, 0.45);
+  }
+  .about-card h3 { font-size: 1.15rem; margin-bottom: 0.4rem; }
+  .about-card p { margin: 0; font-size: 0.95rem; }
+  @media (max-width: 880px) {
+    .about-inner { grid-template-columns: 1fr; gap: 2.5rem; }
+  }
+</style>

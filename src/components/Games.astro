@@ -1,0 +1,199 @@
+---
+import { games } from '../data/games';
+---
+<section id="games" class="games">
+  <div class="container">
+    <header class="games-header" data-reveal>
+      <span class="section-eyebrow">Наши игры</span>
+      <h2 class="section-title">Два мира, <span class="gradient-text">одна студия</span>.</h2>
+      <p class="section-sub">
+        Два проекта, над которыми мы работаем прямо сейчас. Оба сделаны на Unity.
+      </p>
+    </header>
+
+    <div class="games-grid">
+      {games.map((g) => (
+        <a href={`/games/${g.slug}`} class="game-card glass" data-game-card data-reveal aria-label={`Подробнее об игре ${g.name}`}>
+          <div class="game-art" style={`background: ${g.accent}`} transition:name={`art-${g.slug}`}>
+            {g.video && (
+              <video
+                class="game-video"
+                src={g.video}
+                autoplay
+                muted
+                loop
+                playsinline
+                preload="metadata"
+                aria-hidden="true"
+              ></video>
+            )}
+            <span class="game-year">{g.year}</span>
+            <span class="game-status">{g.status}</span>
+            <span class="game-platform">{g.platform}</span>
+            {!g.video && <span class="game-mark">{g.name.charAt(0)}</span>}
+          </div>
+          <div class="game-body">
+            <span class="game-tag">{g.tag}</span>
+            <h3 class="game-name">{g.name}</h3>
+            <p class="game-team">
+              <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+                <circle cx="9" cy="7" r="4"/>
+                <path d="M23 21v-2a4 4 0 0 0-3-3.87"/>
+                <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+              </svg>
+              <span><strong>{g.team.name}</strong> · {g.team.members.join(', ')}</span>
+            </p>
+            <p class="game-desc">{g.short}</p>
+            <ul class="game-tags">
+              {g.tags.map((t) => <li>{t}</li>)}
+            </ul>
+            <div class="game-actions">
+              <span class="btn btn-primary">Подробнее</span>
+              <span class="btn">Скачать</span>
+            </div>
+          </div>
+        </a>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .games-header {
+    max-width: 720px;
+    margin-bottom: 3rem;
+  }
+  .games-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+  }
+  .game-card {
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    cursor: pointer;
+    color: inherit;
+    transition: border-color 300ms ease;
+    will-change: transform;
+  }
+  .game-card:hover { border-color: rgba(167, 139, 250, 0.55); }
+  .game-art {
+    position: relative;
+    aspect-ratio: 16 / 10;
+    overflow: hidden;
+    display: grid;
+    place-items: center;
+  }
+  .game-video {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: 0;
+    transition: transform 600ms ease, filter 300ms ease;
+    filter: saturate(1.1);
+  }
+  .game-card:hover .game-video {
+    transform: scale(1.04);
+    filter: saturate(1.25);
+  }
+  .game-art::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      linear-gradient(180deg, rgba(7,7,26,0.05) 0%, rgba(7,7,26,0.55) 100%),
+      radial-gradient(circle at 30% 30%, rgba(255,255,255,0.18), transparent 40%);
+    pointer-events: none;
+    z-index: 1;
+  }
+  .game-mark {
+    font-family: 'Russo One', sans-serif;
+    font-size: clamp(6rem, 14vw, 11rem);
+    color: rgba(255,255,255,0.18);
+    text-shadow: 0 4px 30px rgba(0,0,0,0.4);
+    line-height: 1;
+  }
+  .game-year, .game-status, .game-platform {
+    position: absolute;
+    top: 1rem;
+    font-size: 0.7rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    padding: 0.35rem 0.7rem;
+    border-radius: 999px;
+    background: rgba(0,0,0,0.55);
+    backdrop-filter: blur(8px);
+    color: #fff;
+    z-index: 2;
+  }
+  .game-year { left: 1rem; }
+  .game-status { right: 1rem; }
+  .game-platform {
+    bottom: 1rem;
+    left: 1rem;
+    top: auto;
+    background: rgba(0,0,0,0.55);
+    color: #fff;
+    font-weight: 500;
+  }
+  .game-body {
+    padding: 1.75rem 1.75rem 2rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.85rem;
+    flex: 1;
+  }
+  .game-tag {
+    font-size: 0.7rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--secondary);
+  }
+  .game-name { font-size: 1.7rem; margin: 0; }
+  .game-team {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin: 0;
+    font-size: 0.85rem;
+    color: var(--text-muted);
+  }
+  .game-team strong {
+    color: #fff;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+  }
+  .game-team svg { color: var(--secondary); flex-shrink: 0; }
+  .game-desc { margin: 0; font-size: 0.98rem; }
+  .game-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    list-style: none;
+    margin: 0.25rem 0 0.5rem;
+    padding: 0;
+  }
+  .game-tags li {
+    font-size: 0.72rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    padding: 0.35rem 0.7rem;
+    border-radius: 999px;
+    background: rgba(255,255,255,0.06);
+    border: 1px solid var(--glass-border);
+    color: var(--text-muted);
+  }
+  .game-actions {
+    display: flex;
+    gap: 0.6rem;
+    margin-top: auto;
+    flex-wrap: wrap;
+  }
+  @media (max-width: 880px) {
+    .games-grid { grid-template-columns: 1fr; }
+  }
+</style>
