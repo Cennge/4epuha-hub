@@ -1,0 +1,72 @@
+---
+---
+<style>
+  .confetti-piece {
+    position: fixed;
+    width: 10px;
+    height: 10px;
+    border-radius: 2px;
+    pointer-events: none;
+    z-index: 70;
+    will-change: transform, opacity;
+  }
+</style>
+
+<script>
+  import gsap from 'gsap';
+
+  const COLORS = ['#7c3aed', '#22d3ee', '#a78bfa', '#f43f5e', '#f472b6', '#fbbf24'];
+
+  function burst(x: number, y: number) {
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const count = reduced ? 0 : 28;
+
+    if ('vibrate' in navigator) {
+      try { navigator.vibrate(20); } catch {}
+    }
+
+    for (let i = 0; i < count; i++) {
+      const piece = document.createElement('span');
+      piece.className = 'confetti-piece';
+      piece.style.background = COLORS[i % COLORS.length];
+      piece.style.left = `${x}px`;
+      piece.style.top = `${y}px`;
+      piece.style.borderRadius = i % 3 === 0 ? '50%' : '2px';
+      document.body.appendChild(piece);
+
+      const angle = (Math.PI * 2 * i) / count + (Math.random() * 0.6 - 0.3);
+      const velocity = 120 + Math.random() * 180;
+      const dx = Math.cos(angle) * velocity;
+      const dy = Math.sin(angle) * velocity - 80;
+      const rot = (Math.random() - 0.5) * 720;
+
+      gsap.fromTo(
+        piece,
+        { x: 0, y: 0, opacity: 1, scale: 0.6 + Math.random() * 0.8, rotation: 0 },
+        {
+          x: dx,
+          y: dy + 220,
+          opacity: 0,
+          rotation: rot,
+          duration: 1.1 + Math.random() * 0.4,
+          ease: 'power2.out',
+          onComplete: () => piece.remove(),
+        }
+      );
+    }
+  }
+
+  const setup = () => {
+    if (document.body.dataset.confettiBound === '1') return;
+    document.body.dataset.confettiBound = '1';
+
+    document.addEventListener('click', (e) => {
+      const target = (e.target as HTMLElement | null)?.closest<HTMLElement>('[data-confetti]');
+      if (!target) return;
+      const rect = target.getBoundingClientRect();
+      burst(rect.left + rect.width / 2, rect.top + rect.height / 2);
+    });
+  };
+
+  document.addEventListener('astro:page-load', setup);
+</script>

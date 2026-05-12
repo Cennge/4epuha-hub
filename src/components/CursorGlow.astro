@@ -1,0 +1,74 @@
+---
+---
+<div class="cursor-glow" id="cursor-glow" aria-hidden="true" transition:persist="cursor-glow"></div>
+
+<style>
+  .cursor-glow {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 360px;
+    height: 360px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(124, 58, 237, 0.35), rgba(34, 211, 238, 0.18) 30%, transparent 65%);
+    filter: blur(30px);
+    pointer-events: none;
+    transform: translate(-50%, -50%);
+    opacity: 0;
+    z-index: 4;
+    mix-blend-mode: screen;
+    will-change: transform, opacity;
+  }
+  @media (hover: none) {
+    .cursor-glow {
+      width: 220px;
+      height: 220px;
+      filter: blur(22px);
+    }
+  }
+</style>
+
+<script>
+  import gsap from 'gsap';
+
+  const setup = () => {
+    const glow = document.getElementById('cursor-glow');
+    if (!glow || glow.dataset.bound === '1') return;
+    glow.dataset.bound = '1';
+
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reduced) return;
+
+    const isTouch = window.matchMedia('(hover: none)').matches;
+
+    const xTo = gsap.quickTo(glow, 'x', { duration: 0.55, ease: 'power3.out' });
+    const yTo = gsap.quickTo(glow, 'y', { duration: 0.55, ease: 'power3.out' });
+
+    if (!isTouch) {
+      window.addEventListener('mousemove', (e) => {
+        xTo(e.clientX);
+        yTo(e.clientY);
+        gsap.to(glow, { opacity: 1, duration: 0.4, overwrite: 'auto' });
+      });
+      window.addEventListener('mouseleave', () => {
+        gsap.to(glow, { opacity: 0, duration: 0.4, overwrite: 'auto' });
+      });
+    } else {
+      const handle = (e: TouchEvent) => {
+        const t = e.touches[0] || e.changedTouches[0];
+        if (!t) return;
+        xTo(t.clientX);
+        yTo(t.clientY);
+        gsap.fromTo(
+          glow,
+          { opacity: 0.7 },
+          { opacity: 0, duration: 0.6, ease: 'power2.out', overwrite: 'auto' }
+        );
+      };
+      window.addEventListener('touchstart', handle, { passive: true });
+      window.addEventListener('touchmove', handle, { passive: true });
+    }
+  };
+
+  document.addEventListener('astro:page-load', setup);
+</script>

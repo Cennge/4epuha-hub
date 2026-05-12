@@ -1,0 +1,110 @@
+---
+---
+<div class="splash" id="splash" aria-hidden="true" transition:persist="splash">
+  <div class="splash-inner">
+    <img src="/logo4epuha-white.png" alt="" width="120" height="120" class="splash-logo" />
+    <span class="splash-text">4epuha</span>
+    <span class="splash-tag">Studio</span>
+  </div>
+  <div class="splash-glow"></div>
+</div>
+
+<style>
+  .splash {
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    display: grid;
+    place-items: center;
+    background:
+      radial-gradient(ellipse at center, rgba(124, 58, 237, 0.25), transparent 60%),
+      #03030f;
+    pointer-events: none;
+  }
+  .splash.hidden { display: none; }
+  .splash-inner {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+    z-index: 2;
+  }
+  .splash-logo {
+    width: 120px;
+    height: 120px;
+    object-fit: contain;
+    filter: drop-shadow(0 0 40px rgba(124, 58, 237, 0.6));
+    opacity: 0;
+  }
+  .splash-text {
+    font-family: 'Russo One', sans-serif;
+    font-size: 2.25rem;
+    letter-spacing: 0.15em;
+    background: linear-gradient(135deg, #a78bfa, #22d3ee);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    opacity: 0;
+  }
+  .splash-tag {
+    font-size: 0.8rem;
+    letter-spacing: 0.4em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    opacity: 0;
+  }
+  .splash-glow {
+    position: absolute;
+    width: 600px;
+    height: 600px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(34, 211, 238, 0.35), transparent 60%);
+    filter: blur(40px);
+    opacity: 0;
+    z-index: 1;
+  }
+</style>
+
+<script>
+  import gsap from 'gsap';
+
+  const splash = document.getElementById('splash');
+
+  if (splash) {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      splash.classList.add('hidden');
+    } else {
+      document.body.style.overflow = 'hidden';
+
+      const tl = gsap.timeline({
+        onComplete: () => {
+          splash.classList.add('hidden');
+          document.body.style.overflow = '';
+        },
+      });
+
+      tl.to('.splash-glow', { opacity: 1, scale: 1.1, duration: 0.6, ease: 'power2.out' }, 0)
+        .fromTo(
+          '.splash-logo',
+          { opacity: 0, scale: 0.6, rotation: -20 },
+          { opacity: 1, scale: 1, rotation: 0, duration: 0.8, ease: 'back.out(1.6)' },
+          0.1
+        )
+        .fromTo(
+          '.splash-text',
+          { opacity: 0, y: 15 },
+          { opacity: 1, y: 0, duration: 0.6, ease: 'power3.out' },
+          0.5
+        )
+        .fromTo(
+          '.splash-tag',
+          { opacity: 0, y: 10 },
+          { opacity: 1, y: 0, duration: 0.5, ease: 'power3.out' },
+          0.7
+        )
+        .to('.splash-logo', { scale: 1.08, duration: 0.35, ease: 'power2.inOut', yoyo: true, repeat: 1 }, 1.1)
+        .to('#splash', { opacity: 0, duration: 0.6, ease: 'power2.in' }, '+=0.3');
+    }
+  }
+</script>
