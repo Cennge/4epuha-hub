@@ -71,7 +71,7 @@ export const games: Game[] = [
     engine: 'Unity',
     platform: 'Android',
     accent: 'linear-gradient(135deg, #f43f5e 0%, #a78bfa 100%)',
-    downloadUrl: '#',
+    downloadUrl: 'https://drive.google.com/uc?export=download&id=1lfB_hQPBbb4i5p7N16RJuDgMMacgtqZl',
     video: '/swipe-survivor-gameplay.mp4',
     videoAspect: 'portrait',
     team: {
